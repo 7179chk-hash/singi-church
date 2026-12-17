@@ -160,7 +160,7 @@ footer strong{color:#fff;font:700 22px "Gowun Batang",serif}
 </section>
 <div class="qwrap"><div class="in quick">
   <a href="#bulletin">이번 주 주보<span>12월 셋째 주</span></a>
-  <a href="#sermon">최신 설교<span>주일 낮 예배 영상</span></a>
+  <a href="#sermon">예배 영상<span>최신 예배 바로 보기</span></a>
   <a href="#meditation">오늘의 묵상<span>매일말씀묵상나눔</span></a>
   <a href="#bible">성경읽기<span id="qb">오늘 읽을 본문</span></a>
 </div></div>
@@ -226,15 +226,13 @@ footer strong{color:#fff;font:700 22px "Gowun Batang",serif}
   <h2>말씀과 영상</h2>
   <p class="lead">주일 설교와 예배 영상을 신기교회 유튜브 채널(@063singich)에서 보실 수 있습니다.</p>
   <div class="video">
-    <div class="player">
-      <div><div class="pl"><svg width="24" height="26" viewBox="0 0 24 26" aria-hidden="true"><path d="M2 1 L23 13 L2 25Z" fill="#fff"/></svg></div>
-      <strong>최신 설교 영상</strong><br><span class="note" style="color:#b9cbc1">실제 사이트에서는 이 자리에 유튜브 채널의 최신 영상이 바로 재생됩니다.</span></div>
+    <div class="player" style="padding:0;background:#000">
+      <iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=UUhBLFwJa3XX96F7l-JkMKQA" title="신기교회 유튜브 최신 영상" style="border:0;width:100%;height:100%" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allowfullscreen></iframe>
     </div>
     <div>
-      <h3>지난 설교</h3>
-      <ul class="list" id="sl"></ul>
-      <p style="margin-top:18px"><a class="btn" href="https://www.youtube.com/@063singich" target="_blank" rel="noopener">유튜브 채널 바로가기</a></p>
-      <p class="note">설교 제목은 예시입니다.</p>
+      <h3>예배 영상 보기</h3>
+      <p>주일 낮 예배, 주일 오후 예배, 수요 예배 영상을 매주 올립니다. 영상 화면에서 가장 최근 영상이 재생되고, 화면 오른쪽 위 목록 단추를 누르면 지난 영상도 고를 수 있습니다.</p>
+      <div class="row" style="margin-top:18px"><a class="btn" href="https://www.youtube.com/@063singich/videos" target="_blank" rel="noopener">전체 영상 목록 ↗</a><a class="btn o" href="https://www.youtube.com/@063singich?sub_confirmation=1" target="_blank" rel="noopener">채널 구독하기</a></div>
     </div>
   </div>
 </div></section>
@@ -332,8 +330,6 @@ $('nl').innerHTML=news.map(([d,t,s])=>`<article class="card"><time>${fmt(d)}</ti
 const bul=[['12월 셋째 주 주보','2026-12-20'],['12월 둘째 주 주보','2026-12-13'],['12월 첫째 주 주보','2026-12-06'],['11월 다섯째 주 주보','2026-11-29']];
 $('bl').innerHTML=bul.map(([t,d],i)=>`<li><a href="#bulletin">${t}${i?'':' (최신)'}</a><span>${fmt(d)} · PDF</span></li>`).join('');
 
-const ser=[['서로 짐을 지라','갈라디아서 6:1-5','2026-12-13'],['작은 자 하나에게','마태복음 25:31-40','2026-12-06'],['씻기시는 주님','요한복음 13:1-15','2026-11-29']];
-$('sl').innerHTML=ser.map(([t,v,d])=>`<li><a href="#sermon">${t}</a><span>${v} · ${fmt(d)}</span></li>`).join('');
 
 const dept=[['청년부','함께 예배하고 삶을 나누며 신앙의 길을 묻는 공동체입니다. 주일 낮 12:00, 임마누엘관 2층 청년부실'],['중고등부','중고등학생들이 말씀 안에서 꿈을 찾고 친구가 됩니다. 주일 오전 10:30, 임마누엘관 1층 예배실'],['어린이부','초등학생들이 찬양과 말씀으로 하나님을 알아 갑니다. 주일 오전 10:30, 임마누엘관 1층 예배실'],['유치부','어린 자녀들이 사랑 안에서 첫 신앙을 배웁니다.']];
 $('dl').innerHTML=dept.map(([t,s])=>`<div class="card"><h3>${t}</h3><p>${s}</p></div>`).join('');
